@@ -1,0 +1,30 @@
+name: Update GitHub stats card
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/update_stats.py", ".github/workflows/update-stats.yml"]
+
+permissions:
+  contents: write
+
+concurrency: update-stats
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_stats.py
+        env:
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          STATS_USER: ${{ github.repository_owner }}
+      - run: |
+          git diff --quiet assets/github-stats-v3.svg && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update GitHub stats card" assets/github-stats-v3.svg
+          git push
