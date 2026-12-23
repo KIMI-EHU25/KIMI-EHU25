@@ -14,7 +14,7 @@ query($login: String!, $after: String) {
     contributionsCollection { totalCommitContributions contributionCalendar { totalContributions } }
     pullRequests { totalCount }
     issues { totalCount }
-    repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
+    repositoriesContributedTo(includeUserRepositories: true, contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, REPOSITORY]) { totalCount }
     repositories(ownerAffiliations: OWNER, isFork: false, first: 100, after: $after) {
       pageInfo { hasNextPage endCursor }
       nodes { name stargazerCount languages(first: 20) { edges { size node { name } } } }
