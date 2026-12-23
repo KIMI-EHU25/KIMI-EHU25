@@ -20,11 +20,11 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/update_stats.py
         env:
-          GH_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
+          GH_TOKEN: ${{ github.token }}
           STATS_USER: ${{ github.repository_owner }}
       - run: |
-          git diff --quiet assets/github-stats-v3.svg && exit 0
+          git diff --quiet assets && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update GitHub stats card" assets/github-stats-v3.svg
+          git commit -m "Update profile cards" assets
           git push
