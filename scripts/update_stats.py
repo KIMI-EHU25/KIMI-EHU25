@@ -4,6 +4,8 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
+import mobile_cards
+
 SVG = Path("assets/github-stats-v3.svg")
 USER = os.environ.get("STATS_USER", "KIMI-EHU25")
 COLORS = ["#5B8CFF", "#FFD166", "#FF7A45", "#B388FF", "#FF4FD8"]
@@ -166,3 +168,4 @@ if __name__ == "__main__":
     user, repos = fetch()
     SVG.write_text(render(SVG.read_text(), user, repos))
     TERMINAL.write_text(retype(TERMINAL.read_text(), recent_projects(user)))
+    mobile_cards.build()
